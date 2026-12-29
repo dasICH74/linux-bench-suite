@@ -2,7 +2,7 @@
 # Install bench.fish into the fish conf.d directory and check optional tools.
 set -eu
 
-SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/bench.fish
+SRC=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/bench.fish
 DEST="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/bench.fish"
 
 if ! command -v fish >/dev/null 2>&1; then
