@@ -35,3 +35,5 @@ Known limitations carried over from upstream:
   CSV is not printed as a table (the file is still written)
 - `bench-baseline` writes `btrfs.txt` unconditionally; without `btrfs-progs`
   the file contains only the shell error text
+
+- `install.sh`: empty `CDPATH` assignment quoted (shellcheck SC1007)
