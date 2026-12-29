@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Install fish, shellcheck, git
         run: pacman -Syu --noconfirm fish shellcheck git
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Show fish version
         run: fish --version
       - name: fish syntax check
