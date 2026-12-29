@@ -11,6 +11,7 @@ format, file layout and option semantics are unchanged. Packaging changes only:
 - Added `README.md`, `PUBLISHING.md`, `install.sh`, `LICENSE`,
   `.github/workflows/syntax-check.yml`, `.gitignore`
 - `install.sh` runs `fish --no-execute` before copying and checks optional tools
+- install.sh: empty CDPATH assignment quoted (shellcheck SC1007)
 
 Upstream history, as documented in the file header:
 
@@ -36,4 +37,3 @@ Known limitations carried over from upstream:
 - `bench-baseline` writes `btrfs.txt` unconditionally; without `btrfs-progs`
   the file contains only the shell error text
 
-- `install.sh`: empty `CDPATH` assignment quoted (shellcheck SC1007)
