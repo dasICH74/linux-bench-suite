@@ -1,11 +1,19 @@
 # Changelog
 
+## 11.5 — 2026-12-29
+
+- `bench-run`: boot breakdown metrics `boot_firmware`, `boot_loader`, `boot_kernel`, `boot_initrd`, `boot_userspace` (s, lower); `systemd-analyze.log` saved in the run directory
+
+- Failure path records `nan` for all six boot metrics
+
+- `results.csv` now has 17 metric rows (was 12)
+
 ## 11.4 — packaging of 2026-12-28
 
 Source: `bench.fish` v11.4 (PC-Henning, 2026-12-28). Behaviour, metrics, CSV
 format, file layout and option semantics are unchanged. Packaging changes only:
 
-- All user-facing text translated to English (progress messages, `bench-compare`
+- User-facing text remains German; docs and CI messages are English (progress messages, `bench-compare`
   verdicts `better`/`worse`/`same`, `bench-spread` column `spread`,
   `bench-mangohud` messages, comments, help texts)
 - Added `README.md`, `PUBLISHING.md`, `install.sh`, `LICENSE`,

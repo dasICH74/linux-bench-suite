@@ -1,5 +1,5 @@
 # ~/.config/fish/conf.d/bench.fish
-# PC-Henning Benchmark-Helfer — v11.4 (28.12.2026)
+# PC-Henning Benchmark-Helfer — v11.5 (29.12.2026)
 #
 #   bench-context [DIR]           Systemkontext in ein Verzeichnis schreiben
 #   bench-baseline [TAG]          kurzer Snapshot (~/bench/<ts>-<TAG>)
@@ -47,6 +47,8 @@
 #          skaliert mit; bench-mangohud wertet MangoHud-CSV aus
 #          (avg FPS, 1% Low, p99/Median Frame-Zeit).
 #
+#   v11.5  bench-run: Boot-Aufschlüsselung (firmware/loader/kernel/initrd/userspace), systemd-analyze.log
+
 # Syntaxprüfung nach jeder Änderung:
 #   fish --no-execute ~/.config/fish/conf.d/bench.fish
 #   fish_indent --check ~/.config/fish/conf.d/bench.fish
@@ -295,9 +297,20 @@ function bench-run --description 'Benchmark-Suite ausführen (results.csv je Lau
     # --- Boot ---
     if type -q systemd-analyze
         set -l o (systemd-analyze 2>&1 | head -2 | string collect)
+        printf '%s\n' $o >$d/systemd-analyze.log
         __bench_add $csv boot_seconds (__bench_val "$o" '=\s*([0-9.]+)s') s lower
+        __bench_add $csv boot_firmware (__bench_val "$o" '([0-9.]+)s \(firmware\)') s lower
+        __bench_add $csv boot_loader (__bench_val "$o" '([0-9.]+)s \(loader\)') s lower
+        __bench_add $csv boot_kernel (__bench_val "$o" '([0-9.]+)s \(kernel\)') s lower
+        __bench_add $csv boot_initrd (__bench_val "$o" '([0-9.]+)s \(initrd\)') s lower
+        __bench_add $csv boot_userspace (__bench_val "$o" '([0-9.]+)s \(userspace\)') s lower
     else
         __bench_add $csv boot_seconds nan s lower
+        __bench_add $csv boot_firmware nan s lower
+        __bench_add $csv boot_loader nan s lower
+        __bench_add $csv boot_kernel nan s lower
+        __bench_add $csv boot_initrd nan s lower
+        __bench_add $csv boot_userspace nan s lower
     end
 
     echo "Lauf: $d"

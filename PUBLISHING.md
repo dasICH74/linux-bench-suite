@@ -96,6 +96,6 @@ sudo -v
 fish -c 'source ./bench.fish; and bench-run -q -t smoke'
 ```
 
-Expected: `~/bench/<timestamp>-smoke/results.csv` with 12 metrics; missing
+Expected: `~/bench/<timestamp>-smoke/results.csv` with 17 metrics; missing
 tools show up as `! missing: <tool>` and `nan` values. Only publish after this
 passes.

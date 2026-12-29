@@ -108,6 +108,11 @@ bench-compare ~/bench/<A-run> ~/bench/<B-run>
 | `gpu_vkmark` | score | higher | `vkmark` (Vulkan) |
 | `gpu_glmark2` | score | higher | `glmark2` (OpenGL) |
 | `boot_seconds` | s | lower | `systemd-analyze` total |
+| `boot_firmware` | s | lower | `systemd-analyze`: firmware (UEFI) time |
+| `boot_loader` | s | lower | `systemd-analyze`: boot loader time |
+| `boot_kernel` | s | lower | `systemd-analyze`: kernel time |
+| `boot_initrd` | s | lower | `systemd-analyze`: initrd time |
+| `boot_userspace` | s | lower | `systemd-analyze`: userspace time |
 
 fio bandwidth is normalized to MiB/s; KiB/KB, GiB/GB, TiB/TB, PiB/PB and B/s
 are accepted.
@@ -123,6 +128,7 @@ are accepted.
 ├── stress.log             raw stress-ng output
 ├── vkmark.log             raw vkmark output
 ├── glmark2.log            raw glmark2 output
+├── systemd-analyze.log    raw systemd-analyze output (first two lines)
 ├── fio_seqwrite.log       raw fio output (full run only)
 ├── fio_seqread.log
 ├── fio_randread.log
