@@ -1,0 +1,23 @@
+name: syntax-check
+
+# Syntax check on the target distribution family (Arch). No benchmarks run.
+# Runs inside an official Arch Linux container on a GitHub-hosted runner;
+# fish comes from the current Arch package, not from the Ubuntu runner image.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:base
+    steps:
+      - name: Install fish, shellcheck, git
+        run: pacman -Syu --noconfirm fish shellcheck git
+      - uses: actions/checkout@v4
+      - name: Show fish version
+        run: fish --version
+      - name: fish syntax check
+        run: fish --no-execute bench.fish
+      - name: shellcheck install.sh
+        run: shellcheck install.sh

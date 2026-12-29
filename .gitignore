@@ -1,0 +1,5 @@
+# local benchmark output
+bench/
+*.pid
+*.log
+.DS_Store
